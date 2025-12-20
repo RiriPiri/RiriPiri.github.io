@@ -534,6 +534,37 @@
             border-bottom: none;
         }
 
+        /* Project Filter Buttons */
+        .filter-btn {
+            background: rgba(135, 206, 250, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid #87CEEB;
+            color: #87CEEB;
+            padding: 0.7rem 1.5rem;
+            margin: 0.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .filter-btn:hover {
+            background: rgba(135, 206, 250, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(135, 206, 250, 0.3);
+        }
+
+        .filter-btn.active {
+            background: #87CEEB;
+            color: #0a0e27;
+            font-weight: 600;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
         /* Academic Pillars Styles */
         .pillars-grid {
             display: grid;
@@ -856,21 +887,130 @@
     <section id="projects">
         <div class="container">
             <h2>Featured Projects</h2>
+            <p style="text-align: center; color: #a0a0a0; margin-bottom: 3rem; font-size: 1.2rem;">17 projects spanning AI, Radiology, Genomics, and Hardware Innovation</p>
+            
+            <!-- Project Category Filters -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="radiology">Radiology & Imaging</button>
+                <button class="filter-btn" data-filter="cv">Computer Vision</button>
+                <button class="filter-btn" data-filter="genomics">Genomics</button>
+                <button class="filter-btn" data-filter="telemedicine">Telemedicine</button>
+                <button class="filter-btn" data-filter="hardware">Hardware</button>
+            </div>
+
             <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Skin Cancer Classification (Bachelor's Thesis)</h3>
+                <!-- Radiology & Medical Imaging Projects -->
+                <div class="project-card" data-category="radiology">
+                    <h3>BrainAGE Prediction (Columbia Irving Medical Center)</h3>
+                    <div class="date">Aug 2025 - Present</div>
+                    <p>Building CLIP-based deep learning model to predict subject-level and patch-level BrainAGE from T1-weighted MRI scans, enabling interpretable regional analysis of spatially heterogeneous brain aging patterns.</p>
+                </div>
+
+                <div class="project-card" data-category="radiology">
+                    <h3>Madabhushi Lab - Immunotherapy Response Prediction</h3>
+                    <div class="date">Apr 2024 - Apr 2025</div>
+                    <p>Developed deep learning pipeline to quantify vessel tortuosity, organ volumes, and lymph node segmentation in thoracic CT scans for predicting immunotherapy response in lung cancer patients.</p>
+                </div>
+
+                <div class="project-card" data-category="radiology">
+                    <h3>SynthMRI - Cross-Modal Medical Image Synthesis</h3>
+                    <div class="date">Oct 2025 - Nov 2025</div>
+                    <p>Developed U-Net pipeline with contrastive alignment to synthesize MRI volumes from CT scans, achieving 0.66 SSIM on the CHAOS abdominal organ dataset.</p>
+                </div>
+
+                <div class="project-card" data-category="radiology">
+                    <h3>COMPASS - Personalized Surgical Planning</h3>
+                    <div class="date">Ongoing</div>
+                    <p>Counterfactual Outcome Modelling for Personalised Assisted Surgical Surgery using advanced imaging and predictive analytics to optimize surgical outcomes.</p>
+                </div>
+
+                <div class="project-card" data-category="radiology">
+                    <h3>Guo Lab - Advanced Imaging Research</h3>
+                    <div class="date">Ongoing</div>
+                    <p>Conducting cutting-edge research in medical imaging and radiological analysis for improved diagnostic accuracy.</p>
+                </div>
+
+                <!-- Computer Vision Projects -->
+                <div class="project-card" data-category="cv">
+                    <h3>Skin Lesion Classification (Bachelor's Thesis)</h3>
                     <div class="date">Jun 2024 - Mar 2025</div>
                     <p>Built dual-model system (ResNet-50 & MLP-ResNet) using Haralick features, color features, GANs, and hair removal preprocessing. Achieved 84% accuracy and deployed via Flask for real-time clinician use.</p>
                 </div>
-                <div class="project-card">
+
+                <div class="project-card" data-category="cv">
                     <h3>Liver Tumor Segmentation</h3>
                     <div class="date">Feb 2024 - May 2024</div>
                     <p>Trained U-Net on liver CT scans from Medical Segmentation Decathlon Dataset, achieving Dice score > 0.85. Output supported pre-surgical tumor volume estimation and volumetric annotation for surgical planning.</p>
                 </div>
-                <div class="project-card">
+
+                <div class="project-card" data-category="cv">
+                    <h3>Detection and Grading of Diabetic Retinopathy</h3>
+                    <div class="date">Dec 2022 - 2024</div>
+                    <p>Co-authored peer-reviewed papers on DR/DME detection deploying deep learning (VGG16, ResNet, SVM) with cross-validation on Messidor and IDRiD datasets. Published in Journal of Bioinformatics Research and Applications.</p>
+                </div>
+
+                <div class="project-card" data-category="cv">
+                    <h3>Atrium Segmentation</h3>
+                    <div class="date">Dec 2023 - Feb 2024</div>
+                    <p>Performed Left Atrium segmentation using UNet model on Medical Segmentation Decathlon data in PyTorch framework for cardiac imaging analysis.</p>
+                </div>
+
+                <div class="project-card" data-category="cv">
                     <h3>Pneumonia Classifier using ResNet18</h3>
-                    <div class="date">Jan 2024 - Feb 2024</div>
-                    <p>Developed CNN classifier with low false positive rate for pneumonia classification from chest X-rays using Kaggle RSNA Dataset. Achieved AUC > 0.90 for reliable diagnostic support.</p>
+                    <div class="date">Jan 2024 - Jan 2024</div>
+                    <p>Developed CNN classifier with low false positive rate for pneumonia classification from chest X-rays using RSNA Pneumonia Detection Challenge Dataset. Achieved AUC > 0.90.</p>
+                </div>
+
+                <div class="project-card" data-category="cv">
+                    <h3>Heart Detection Model using Bounding Boxes</h3>
+                    <div class="date">Dec 2023 - Jan 2024</div>
+                    <p>Trained model on RSNA Pneumonia Detection Challenge dataset to detect hearts from X-rays using bounding boxes for automated cardiac localization.</p>
+                </div>
+
+                <!-- Genomics Projects -->
+                <div class="project-card" data-category="genomics">
+                    <h3>Translation Machinery Perturbation & MHC-I Antigen Presentation</h3>
+                    <div class="date">Ongoing</div>
+                    <p>Investigating how ribosomal stress activates MHC-I antigen presentation through translation machinery perturbation, with implications for immunotherapy.</p>
+                </div>
+
+                <div class="project-card" data-category="genomics">
+                    <h3>Learning Directed Cell Fate Transitions with Graph Neural Networks</h3>
+                    <div class="date">Ongoing</div>
+                    <p>Extending CellRank framework using Graph Neural Networks to model and predict directed cell fate transitions in developmental biology.</p>
+                </div>
+
+                <div class="project-card" data-category="genomics">
+                    <h3>3D SARS-CoV-19 Protein Visualization with Biopython</h3>
+                    <div class="date">Sep 2023 - Sep 2023</div>
+                    <p>Completed insightful project on Coursera analyzing FASTA files and visualizing various virus protein structures using bioinformatics tools.</p>
+                </div>
+
+                <!-- Telemedicine Projects -->
+                <div class="project-card" data-category="telemedicine">
+                    <h3>Nirmaya - OCD-aware AI Health Triage System</h3>
+                    <div class="date">Nov 2025 - Present</div>
+                    <p>Developing AI-driven, OCD-informed health-triage system integrating adaptive questioning with guideline-based medical reasoning (NIH/CDC/WHO) to deliver calibrated, evidence-backed symptom explanations.</p>
+                </div>
+
+                <div class="project-card" data-category="telemedicine">
+                    <h3>BioInc - COVID Care Center Locator</h3>
+                    <div class="date">Jan 2021 - Mar 2021</div>
+                    <p>Implemented HTML5, CSS, and JavaScript to create a website that finds COVID care centers near you by inputting location. Provides contact information and map details for healthcare access.</p>
+                </div>
+
+                <div class="project-card" data-category="telemedicine">
+                    <h3>TempSense - IoT Body Temperature Monitoring</h3>
+                    <div class="date">Jan 2024 - Mar 2024</div>
+                    <p>System utilizing infrared sensors to seamlessly capture and track body temperatures, ensuring a proactive approach to wellness management. Tracked parameters stored in cloud for further analysis.</p>
+                </div>
+
+                <!-- Hardware Projects -->
+                <div class="project-card" data-category="hardware">
+                    <h3>BOLT - A Prosthetic Arm</h3>
+                    <div class="date">Jan 2022 - Apr 2023</div>
+                    <p>Implemented flex sensors and electromyogram acquisition to drive prosthetic arm movements, providing assistive technology for amputees with advanced control systems.</p>
                 </div>
             </div>
         </div>
@@ -1242,6 +1382,37 @@
             shapes.forEach((shape, index) => {
                 const speed = (index + 1) * 0.1;
                 shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Project filtering system
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                const filterValue = button.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.classList.remove('hidden');
+                        setTimeout(() => card.classList.add('visible'), 100);
+                    } else {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (cardCategory === filterValue) {
+                            card.classList.remove('hidden');
+                            setTimeout(() => card.classList.add('visible'), 100);
+                        } else {
+                            card.classList.add('hidden');
+                            card.classList.remove('visible');
+                        }
+                    }
+                });
             });
         });
     </script>
