@@ -197,6 +197,51 @@
                 opacity: 0;
             }
         }
+
+        /* Medical imagery overlay */
+        .medical-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            pointer-events: none;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(135, 206, 250, 0.1) 50px, rgba(135, 206, 250, 0.1) 51px),
+                repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(135, 206, 250, 0.1) 50px, rgba(135, 206, 250, 0.1) 51px);
+        }
+
+        .xray-accent {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid rgba(135, 206, 250, 0.3);
+            animation: pulse-ring 3s infinite;
+        }
+
+        .xray-accent:nth-child(1) {
+            top: 10%;
+            left: 5%;
+        }
+
+        .xray-accent:nth-child(2) {
+            bottom: 15%;
+            right: 8%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.6;
+            }
+        }
         
         .hero h1 {
             font-size: 4rem;
@@ -204,6 +249,8 @@
             animation: glowPulse 3s infinite;
             text-shadow: 0 0 20px rgba(135, 206, 250, 0.5);
             color: #ffffff;
+            position: relative;
+            z-index: 2;
         }
 
         @keyframes glowPulse {
@@ -220,6 +267,8 @@
             margin-bottom: 1.5rem;
             color: #87CEEB;
             animation: fadeInUp 1s 0.2s both;
+            position: relative;
+            z-index: 2;
         }
         
         .hero p {
@@ -230,6 +279,8 @@
             animation: fadeInUp 1s 0.4s both;
             line-height: 1.8;
             color: #e0e0e0;
+            position: relative;
+            z-index: 2;
         }
         
         .contact-links {
@@ -238,6 +289,8 @@
             justify-content: center;
             flex-wrap: wrap;
             animation: fadeInUp 1s 0.6s both;
+            position: relative;
+            z-index: 2;
         }
         
         .contact-links a {
@@ -481,6 +534,138 @@
             border-bottom: none;
         }
 
+        /* Academic Pillars Styles */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            perspective: 1000px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pillar-card {
+            height: 500px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+        .pillar-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, rgba(30, 35, 60, 0.95) 0%, rgba(20, 25, 50, 0.95) 100%);
+            border: 2px solid #87CEEB;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, rgba(20, 25, 50, 0.98) 0%, rgba(15, 20, 40, 0.98) 100%);
+            border: 2px solid #87CEEB;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+
+        .card-back::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .card-back::-webkit-scrollbar-track {
+            background: rgba(135, 206, 250, 0.1);
+            border-radius: 10px;
+        }
+
+        .card-back::-webkit-scrollbar-thumb {
+            background: #87CEEB;
+            border-radius: 10px;
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 10px rgba(135, 206, 250, 0.5));
+        }
+
+        .card-front h3 {
+            color: #87CEEB;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-front p {
+            color: #a0a0a0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .flip-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #87CEEB;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .card-back h3 {
+            color: #87CEEB;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #87CEEB;
+        }
+
+        .course-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .course-category h4 {
+            color: #87CEEB;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-category p {
+            color: #c0c0c0;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .back-hint {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #87CEEB;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
         .scroll-indicator {
             position: fixed;
             bottom: 30px;
@@ -541,6 +726,7 @@
             
             .nav-links {
                 gap: 1rem;
+                font-size: 0.9rem;
             }
 
             h2 {
@@ -549,6 +735,15 @@
             
             .projects-grid, .skills-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .pillar-card {
+                height: 550px;
             }
         }
     </style>
@@ -570,12 +765,16 @@
                 <li><a href="#education">Education</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#pillars">Academic Pillars</a></li>
                 <li><a href="#skills">Skills</a></li>
             </ul>
         </nav>
     </header>
 
     <section class="hero">
+        <div class="medical-overlay"></div>
+        <div class="xray-accent"></div>
+        <div class="xray-accent"></div>
         <div class="particles" id="particles"></div>
         <div class="container">
             <h1>Riddhi Sachin Parasnaik</h1>
@@ -677,6 +876,215 @@
         </div>
     </section>
 
+    <section id="pillars">
+        <div class="container">
+            <h2>Academic Pillars</h2>
+            <p style="text-align: center; color: #a0a0a0; margin-bottom: 3rem; font-size: 1.2rem;">Five core domains shaping my expertise | Click any card to explore</p>
+            
+            <div class="pillars-grid">
+                <!-- Pillar 1: Mathematics & Computational Theory -->
+                <div class="pillar-card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-face card-front">
+                        <div class="icon">📐</div>
+                        <h3>Mathematics & Computational Theory</h3>
+                        <p>Foundation in differential equations, numerical methods, and signal processing</p>
+                        <div class="flip-hint">Click to explore →</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3>📐 Mathematics & Computational Theory</h3>
+                        
+                        <div class="course-category">
+                            <h4>Core Undergraduate Sequence</h4>
+                            <p>Engineering Mathematics I-IV, focusing on differential equations, complex variables, and numerical methods.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Advanced Analysis</h4>
+                            <p>Mastered Partial Differential Equations (APMAE4200) including Fourier Transforms and heat/wave equations.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Data Science Foundations</h4>
+                            <p>Expertise in Data Analysis in Healthcare and Research Methodology for clinical study design.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Computational Logic</h4>
+                            <p>Developed foundational programming in C Programming and logic design through Digital Electronics.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Signals & Systems</h4>
+                            <p>Digital Signal Processing and Principles of Control Systems for analyzing time-varying biological signals.</p>
+                        </div>
+
+                        <div class="back-hint">Click to return</div>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: AI, Machine Learning & Genomics -->
+                <div class="pillar-card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-face card-front">
+                        <div class="icon">🧠</div>
+                        <h3>AI, Machine Learning & Genomics</h3>
+                        <p>Deep learning, genomic intelligence, and predictive modeling for healthcare</p>
+                        <div class="flip-hint">Click to explore →</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3>🧠 AI, Machine Learning & Genomics</h3>
+                        
+                        <div class="course-category">
+                            <h4>Genomic Intelligence</h4>
+                            <p>Researching Statistical Machine Learning for Genomics (BMCSE4480) and Functional Genomics (BMENE4500).</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Machine Learning Core</h4>
+                            <p>Advanced undergraduate Machine Learning with corresponding laboratory modules, achieving perfect 10.0 grade point.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Biological Computation</h4>
+                            <p>Applied computational techniques to biological sequence analysis through Bioinformatics.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Predictive Modeling</h4>
+                            <p>Built and evaluated AI pipelines, culminating in Major Project on Skin Lesion Classification using image processing.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Clinical AI Integration</h4>
+                            <p>Exploring the intersection of medicine and data in Introduction to Biomedicine and Health (BINFGU4001).</p>
+                        </div>
+
+                        <div class="back-hint">Click to return</div>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: Medical Imaging & Radiomics -->
+                <div class="pillar-card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-face card-front">
+                        <div class="icon">🏥</div>
+                        <h3>Medical Imaging & Radiomics</h3>
+                        <p>Specialized training in imaging physics, digital processing, and quantitative analysis</p>
+                        <div class="flip-hint">Click to explore →</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3>🏥 Medical Imaging & Radiomics</h3>
+                        
+                        <div class="course-category">
+                            <h4>Imaging Physics</h4>
+                            <p>Specialized in Medical Imaging I & II, covering physics and instrumentation of X-Ray, CT, MRI, and Ultrasound.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Advanced Modalities</h4>
+                            <p>Studied Nuclear Medicine, focusing on PET/SPECT and radioactive tracer diagnostics.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Digital Image Processing (DIP)</h4>
+                            <p>Mastered spatial and frequency domain filtering for medical scans through Biomedical Digital Image Processing.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Texture Analysis</h4>
+                            <p>Utilized Haralick features and GANs in research projects to improve diagnostic accuracy in dermatoscopy.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Quantitative Volumetrics</h4>
+                            <p>Applied segmentation techniques for organ and tumor volume estimation (e.g., Liver Tumor Segmentation).</p>
+                        </div>
+
+                        <div class="back-hint">Click to return</div>
+                    </div>
+                </div>
+
+                <!-- Pillar 4: Biomedical Instrumentation & Robotics -->
+                <div class="pillar-card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-face card-front">
+                        <div class="icon">🩺</div>
+                        <h3>Biomedical Instrumentation & Robotics</h3>
+                        <p>Device design, sensor systems, and robotic-assisted medical technologies</p>
+                        <div class="flip-hint">Click to explore →</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3>🩺 Biomedical Instrumentation & Robotics</h3>
+                        
+                        <div class="course-category">
+                            <h4>Instrument Design</h4>
+                            <p>Three-part sequence in Biomedical Instrumentation (I, II, and III), covering sensor design and diagnostic hardware.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Sensors & Circuitry</h4>
+                            <p>Expertise in Medical Sensors, Integrated Circuit Design, and Electronic Circuits Analysis.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Medical Robotics</h4>
+                            <p>Specialized in Robotics in Medicine, including robotic-assisted surgery and automation in patient care.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Embedded Systems</h4>
+                            <p>Mastered Microcontrollers and Embedded Systems for developing portable medical devices.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Micro-scale Engineering</h4>
+                            <p>Studied Biomedical Microsystems (MEMS) for lab-on-a-chip and implantable sensor applications.</p>
+                        </div>
+
+                        <div class="back-hint">Click to return</div>
+                    </div>
+                </div>
+
+                <!-- Pillar 5: Clinical Management & Human Systems -->
+                <div class="pillar-card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-face card-front">
+                        <div class="icon">🏛</div>
+                        <h3>Clinical Management & Human Systems</h3>
+                        <p>Understanding human physiology, healthcare operations, and clinical ethics</p>
+                        <div class="flip-hint">Click to explore →</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3>🏛 Clinical Management & Human Systems</h3>
+                        
+                        <div class="course-category">
+                            <h4>Physiology for Engineers</h4>
+                            <p>Deep understanding of the human body through Human Anatomy and Physiology for Engineers.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Healthcare Operations</h4>
+                            <p>Expertise in Hospital Management and Management Information Systems (MIS) for clinical workflows.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Biomaterials</h4>
+                            <p>Studied Biomaterials and Artificial Organs to understand biocompatibility of medical implants.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Biomechanics</h4>
+                            <p>Analyzed human movement and structural integrity in Biomechanics, Prosthetics and Orthotics.</p>
+                        </div>
+
+                        <div class="course-category">
+                            <h4>Professional Ethics</h4>
+                            <p>Two-part sequence in Professional Communication and Ethics, focusing on medical regulations and clinical conduct.</p>
+                        </div>
+
+                        <div class="back-hint">Click to return</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="skills">
         <div class="container">
             <h2>Technical Skills</h2>
@@ -745,133 +1153,6 @@
         </div>
     </section>
 
-    <section id="academic-pillars">
-    <div class="container">
-        <h2>Academic Pillars</h2>
-        <div class="pillars-grid">
-            <!-- Pillar 1: Mathematics & Computational Theory -->
-            <div class="pillar-card" onclick="this.classList.toggle('flipped')">
-                <div class="card-face card-front">
-                    <div class="icon">📐</div>
-                    <h2>Mathematics & Computational Theory</h2>
-                    <p>Foundation in differential equations, numerical methods, and signal processing</p>
-                    <div class="flip-hint">Click to explore →</div>
-                </div>
-                <div class="card-face card-back">
-                    <h3>📐 Mathematics & Computational Theory</h3>
-                    
-                    <div class="course-category">
-                        <h4>Core Undergraduate Sequence</h4>
-                        <p>Engineering Mathematics I-IV, focusing on differential equations, complex variables, and numerical methods.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Advanced Analysis</h4>
-                        <p>Mastered Partial Differential Equations (APMAE4200) including Fourier Transforms and heat/wave equations.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Data Science Foundations</h4>
-                        <p>Expertise in Data Analysis in Healthcare and Research Methodology for clinical study design.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Computational Logic</h4>
-                        <p>Developed foundational programming in C Programming and logic design through Digital Electronics.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Signals & Systems</h4>
-                        <p>Digital Signal Processing and Principles of Control Systems for analyzing time-varying biological signals.</p>
-                    </div>
-
-                    <div class="back-hint">Click to return</div>
-                </div>
-            </div>
-
-            <!-- Pillar 2: AI, Machine Learning & Genomics -->
-            <div class="pillar-card" onclick="this.classList.toggle('flipped')">
-                <div class="card-face card-front">
-                    <div class="icon">🧠</div>
-                    <h2>AI, Machine Learning & Genomics</h2>
-                    <p>Deep learning, genomic intelligence, and predictive modeling for healthcare</p>
-                    <div class="flip-hint">Click to explore →</div>
-                </div>
-                <div class="card-face card-back">
-                    <h3>🧠 AI, Machine Learning & Genomics</h3>
-                    
-                    <div class="course-category">
-                        <h4>Genomic Intelligence</h4>
-                        <p>Researching Statistical Machine Learning for Genomics (BMCSE4480) and Functional Genomics (BMENE4500).</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Machine Learning Core</h4>
-                        <p>Advanced undergraduate Machine Learning with corresponding laboratory modules, achieving perfect 10.0 grade point.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Biological Computation</h4>
-                        <p>Applied computational techniques to biological sequence analysis through Bioinformatics.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Predictive Modeling</h4>
-                        <p>Built and evaluated AI pipelines, culminating in Major Project on Skin Lesion Classification using image processing.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Clinical AI Integration</h4>
-                        <p>Exploring the intersection of medicine and data in Introduction to Biomedicine and Health (BINFGU4001).</p>
-                    </div>
-
-                    <div class="back-hint">Click to return</div>
-                </div>
-            </div>
-
-            <!-- Pillar 3: Medical Imaging & Radiomics -->
-            <div class="pillar-card" onclick="this.classList.toggle('flipped')">
-                <div class="card-face card-front">
-                    <div class="icon">🏥</div>
-                    <h2>Medical Imaging & Radiomics</h2>
-                    <p>Specialized training in imaging physics, digital processing, and quantitative analysis</p>
-                    <div class="flip-hint">Click to explore →</div>
-                </div>
-                <div class="card-face card-back">
-                    <h3>🏥 Medical Imaging & Radiomics</h3>
-                    
-                    <div class="course-category">
-                        <h4>Imaging Physics</h4>
-                        <p>Specialized in Medical Imaging I & II, covering physics and instrumentation of X-Ray, CT, MRI, and Ultrasound.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Advanced Modalities</h4>
-                        <p>Studied Nuclear Medicine, focusing on PET/SPECT and radioactive tracer diagnostics.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Digital Image Processing (DIP)</h4>
-                        <p>Mastered spatial and frequency domain filtering for medical scans through Biomedical Digital Image Processing.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Texture Analysis</h4>
-                        <p>Utilized Haralick features and GANs in research projects to improve diagnostic accuracy in dermatoscopy.</p>
-                    </div>
-
-                    <div class="course-category">
-                        <h4>Quantitative Volumetrics</h4>
-                        <p>Applied segmentation techniques for organ and tumor volume estimation (e.g., Liver Tumor Segmentation).</p>
-                    </div>
-
-                    <div class="back-hint">Click to return</div>
-                </div>
-    </div>
-    </section>
-
-
-    
     <div class="scroll-indicator" id="scrollTop">↑</div>
 
     <footer>
